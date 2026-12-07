@@ -1,0 +1,45 @@
+Lecture vidéo — FFmpeg
+=======================
+
+FileDater lit les vidéos avec FFmpeg, lancé en sous-processus.
+FFmpeg n'est pas fourni avec FileDater.
+
+Installation automatique (recommandée)
+--------------------------------------
+
+Au lancement, si FFmpeg est absent, FileDater propose de l'installer :
+
+  - téléchargement du build LGPL partagé de FFmpeg-Builds (environ 83 Mo) ;
+  - vérification SHA-256 grâce au fichier checksums.sha256 du release ;
+  - extraction dans %LOCALAPPDATA%\FileDater\ffmpeg\bin ;
+  - aucun droit administrateur, aucune modification du PATH ni du registre.
+
+Si vous avez choisi « Plus tard », le lien « Installer FFmpeg… » de l'accueil
+permet de relancer l'installation.
+
+Placement manuel
+----------------
+
+FileDater cherche ensuite, dans l'ordre :
+
+  1. la variable d'environnement FILEDATER_FFMPEG (chemin complet de ffmpeg.exe) ;
+  2. %LOCALAPPDATA%\FileDater\ffmpeg\bin\ffmpeg.exe (installation automatique) ;
+  3. ffmpeg.exe à côté de filedater.exe ;
+  4. ffmpeg\ffmpeg.exe et ffmpeg\bin\ffmpeg.exe à côté de filedater.exe ;
+  5. dist\ffmpeg\bin\ffmpeg.exe et dist\ffmpeg\ffmpeg.exe depuis le dossier courant ;
+  6. ffmpeg dans le PATH.
+
+Vous pouvez donc placer le binaire ici :
+
+    dist\ffmpeg\bin\ffmpeg.exe
+
+ou l'installer avec winget :
+
+    winget install BtbN.FFmpeg.LGPL.Shared
+
+Utilisez de préférence un build LGPL 2.1+ (évitez GPL/nonfree si vous
+redistribuez FileDater). Voir https://ffmpeg.org/legal.html et le fichier
+THIRD_PARTY_NOTICES.md du projet.
+
+Sans FFmpeg, les vidéos affichent leur miniature Windows et un message ;
+le reste de FileDater fonctionne normalement.
